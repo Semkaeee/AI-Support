@@ -11,12 +11,8 @@ export async function getArticles(q = '', category = '', signal?: AbortSignal): 
   return Array.isArray(result) ? { items: result, total: result.length } : result
 }
 
-export async function findArticle(id: string, title = '', signal?: AbortSignal) {
-  const result = await getArticles(title, '', signal)
-  const found = result.items.find((article) => article.id === id)
-  if (found || !title) return found
-  const all = await getArticles('', '', signal)
-  return all.items.find((article) => article.id === id)
+export async function findArticle(id: string, _title = '', signal?: AbortSignal) {
+  return apiRequest<Article>(`/knowledge/articles/${encodeURIComponent(id)}`, { signal })
 }
 
 export function saveArticle(article: ArticleInput, apiKey: string, id?: string) {

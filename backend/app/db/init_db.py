@@ -4,6 +4,11 @@ from app.db.base import Base
 from app.db.fts import FTS_DDL
 from app.db.session import SessionLocal, engine
 from app.models.category import Category
+from app.models.knowledge_article import KnowledgeArticle
+from app.models.support_request import SupportRequest
+from app.models.recommendation import Recommendation
+from app.models.feedback import Feedback
+from app.models.ai_call import AiCall
 
 # Справочник категорий
 DEFAULT_CATEGORIES = [
