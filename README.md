@@ -26,6 +26,18 @@
 | Node.js | ≥ 20 | frontend |
 | Docker Desktop | любая свежая | запуск через compose (опционально) |
 
+## Запуск всего через Docker
+### Перед запуском, убедитесь что Docker запущен!
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+- Приложение: http://localhost:8080
+
+Данные SQLite хранятся в docker-volume `backend-data`. Сбросить базу: `docker compose down -v`.
+
 ## Конфигурация
 
 Реальные `.env` файлы в репозиторий **не коммитятся** (они в `.gitignore`). В репозитории лежат только примеры без секретов — скопируй их и при необходимости поправь.
@@ -96,19 +108,6 @@ Production-сборка и предпросмотр:
 npm run build
 npm run preview
 ```
-
-## Запуск всего через Docker
-### Перед запуском, убедитесь что Docker запущен!
-
-```bash
-cp .env.example .env
-docker compose up --build
-```
-
-- Приложение: http://localhost:8080
-- Swagger: http://localhost:8000/api/v1/docs
-
-Данные SQLite хранятся в docker-volume `backend-data`. Сбросить базу: `docker compose down -v`.
 
 ## Тесты и проверки
 
