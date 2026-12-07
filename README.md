@@ -40,8 +40,6 @@ docker compose up --build
 
 ## Конфигурация
 
-Реальные `.env` файлы в репозиторий **не коммитятся** (они в `.gitignore`). В репозитории лежат только примеры без секретов — скопируй их и при необходимости поправь.
-
 **Linux / macOS**
 ```bash
 cp .env.example .env
@@ -60,8 +58,6 @@ copy .env.example .env
 | `CORS_ORIGINS` | разрешённые origin через запятую | `http://localhost:5173` |
 | `LLM_MODE` | `mock` — заглушка без внешних вызовов | `mock` |
 | `LLM_MODEL` | имя модели (информационное) | `gpt-4o-mini` |
-
-Если появятся ключи внешних сервисов (например, `OPENAI_API_KEY`), добавляй их только в локальный `.env` или в GitHub Secrets, а в `.env.example` — пустым значением.
 
 ### Переменные frontend (`frontend/.env`)
 
