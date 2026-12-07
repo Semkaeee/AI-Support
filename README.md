@@ -33,15 +33,11 @@
 **Linux / macOS**
 ```bash
 cp .env.example .env
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
 ```
 
 **Windows (PowerShell)**
 ```powershell
 copy .env.example .env
-copy backend\.env.example backend\.env
-copy frontend\.env.example frontend\.env
 ```
 
 ### Переменные backend (`backend/.env`)
