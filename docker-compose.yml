@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:///./data/app.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      LLM_MODE: ${LLM_MODE:-mock}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    volumes:
+      - backend-data:/app/data
+    ports:
+      - "8000:8000"   # Swagger: http://localhost:8000/api/v1/docs
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"     # Приложение: http://localhost:8080
+
+volumes:
+  backend-data:
