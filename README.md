@@ -98,6 +98,7 @@ npm run preview
 ```
 
 ## Запуск всего через Docker
+### Перед запуском, убедитесь что Docker запущен!
 
 ```bash
 cp .env.example .env
