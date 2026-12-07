@@ -19,16 +19,7 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: ruff check .
-      - name: Smoke test (старт приложения и /health)
-        run: |
-          python - <<'PY'
-          from fastapi.testclient import TestClient
-          from app.main import app
-          with TestClient(app) as c:
-              r = c.get("/api/v1/health")
-              assert r.status_code == 200, r.text
-              print(r.json())
-          PY
+      - run: pytest -q
 
   frontend:
     runs-on: ubuntu-latest
